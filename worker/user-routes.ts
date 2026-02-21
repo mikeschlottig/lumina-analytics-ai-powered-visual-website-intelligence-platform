@@ -7,8 +7,24 @@ export function userRoutes(app: Hono<{ Bindings: Env }>) {
   // ANALYTICS
   app.get('/api/analytics/dashboard', async (c) => {
     const entity = new AnalyticsEntity(c.env, "global");
-    const stats = await entity.getDashboardStats();
+    const stats = await entity.getDashboardStats();    return ok(c, stats);
+  });
+  app.get('/api/analytics/realtime', async (c) => {
+    const entity = new AnalyticsEntity(c.env, "global");
+    const stats = await entity.getRealTimeStats();
     return ok(c, stats);
+  });
+
+  app.get('/api/analytics/recordings', async (c) => {
+    const entity = new AnalyticsEntity(c.env, "global");
+    const recordings = await entity.getRecordings();
+    return ok(c, recordings);
+  });
+
+  app.get('/api/analytics/heatmaps/:pageId', async (c) => {
+    const entity = new AnalyticsEntity(c.env, "global");
+    const data = await entity.getHeatmapData(c.req.param('pageId'));
+    return ok(c, data);
   });
 
   // USERS
