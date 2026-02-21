@@ -1,10 +1,15 @@
 import { Hono } from "hono";
 import type { Env } from './core-utils';
-import { UserEntity, ChatBoardEntity } from "./entities";
-import { ok, bad, notFound, isStr } from './core-utils';
-
+import { UserEntity, ChatBoardEntity } from "./entities";import { ok, bad, notFound, isStr } from './core-utils';
+import { AnalyticsEntity } from "./analytics-entity";
 export function userRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/test', (c) => c.json({ success: true, data: { name: 'CF Workers Demo' }}));
+  // ANALYTICS
+  app.get('/api/analytics/dashboard', async (c) => {
+    const entity = new AnalyticsEntity(c.env, "global");
+    const stats = await entity.getDashboardStats();
+    return ok(c, stats);
+  });
 
   // USERS
   app.get('/api/users', async (c) => {

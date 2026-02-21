@@ -10,7 +10,6 @@ import type { DashboardStats } from "@shared/analytics-types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Calendar as CalendarIcon, Download, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 export function DashboardPage() {
   const { data, isLoading, refetch, isRefetching } = useQuery<DashboardStats>({
     queryKey: ["dashboard-stats"],
@@ -47,9 +46,9 @@ export function DashboardPage() {
             <Button variant="outline" size="sm" className="gap-2 shadow-sm">
               <Download className="h-4 w-4" /> Export
             </Button>
-            <Button
-              size="sm"
-              onClick={() => refetch()}
+            <Button 
+              size="sm" 
+              onClick={() => refetch()} 
               disabled={isRefetching}
               className="gap-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-md"
             >
@@ -67,12 +66,14 @@ export function DashboardPage() {
             <AiInsightCard insights={data.insights} />
           </div>
         </div>
-        <Demographics
-          browsers={data.browsers}
-          countries={data.countries}
-          newVsReturning={data.newVsReturning}
+        <Demographics 
+          browsers={data.browsers} 
+          countries={data.countries} 
+          newVsReturning={data.newVsReturning} 
         />
       </div>
     </DashboardLayout>
   );
 }
+// Utility imported for Button icon animation
+import { cn } from "@/lib/utils";
