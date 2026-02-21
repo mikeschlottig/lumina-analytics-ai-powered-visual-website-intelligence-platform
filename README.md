@@ -1,6 +1,6 @@
 # Lumina Analytics
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/lumina-analytics-ai-powered-visual-website-intelligence-platform)
 
 A full-stack application built on Cloudflare Workers with Durable Objects for stateful data storage, React frontend with Shadcn UI, and Hono for API routing. This template demonstrates a real-time chat application with users, chat boards, and messages, providing a production-ready foundation for scalable web apps.
 
@@ -113,7 +113,7 @@ Deploy to Cloudflare Workers with zero-config scaling.
 3. **Custom Domain** (optional):
    Edit `wrangler.jsonc` and run `bun deploy`.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/lumina-analytics-ai-powered-visual-website-intelligence-platform)
 
 ### Production Notes
 
