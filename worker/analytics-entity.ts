@@ -1,12 +1,16 @@
 import { IndexedEntity } from "./core-utils";
-import type { 
-  DashboardStats, 
-  ChartPoint, 
-  Insight, 
-  RealTimeStats, 
-  RealTimeEvent, 
-  SessionRecording, 
-  HeatmapPoint 
+import type {
+  DashboardStats,
+  ChartPoint,
+  Insight,
+  RealTimeStats,
+  RealTimeEvent,
+  SessionRecording,
+  HeatmapPoint,
+  SeoCoreStats,
+  DomainMetric,
+  CompetitorMetric,
+  KeywordRanking
 } from "@shared/analytics-types";
 export class AnalyticsEntity extends IndexedEntity<{ id: string }> {
   static readonly entityName = "analytics";
@@ -68,6 +72,53 @@ export class AnalyticsEntity extends IndexedEntity<{ id: string }> {
       ]
     };
   }
+  async getSeoStats(): Promise<SeoCoreStats> {
+    const history = [];
+    for (let i = 30; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      history.push({
+        date: d.toISOString().split('T')[0],
+        score: 65 + Math.sin(i / 5) * 5 + Math.random() * 2
+      });
+    }
+    return {
+      domainAuthority: 68,
+      totalBacklinks: 124500,
+      referringDomains: 4200,
+      healthyLinks: 118000,
+      brokenLinks: 6500,
+      searchVisibility: 72.4,
+      visibilityHistory: history
+    };
+  }
+  async getDomainAnalytics(): Promise<DomainMetric[]> {
+    return [
+      { id: "1", domain: "lumina.io", authorityScore: 68, organicTraffic: 45200, backlinks: 124500, keywords: 8200, trend: [40, 42, 41, 44, 43, 45, 46] },
+      { id: "2", domain: "blog.lumina.io", authorityScore: 42, organicTraffic: 12800, backlinks: 12000, keywords: 3100, trend: [10, 11, 10, 12, 13, 12, 14] },
+      { id: "3", domain: "docs.lumina.io", authorityScore: 35, organicTraffic: 8400, backlinks: 5000, keywords: 1200, trend: [5, 6, 6, 7, 7, 8, 8] }
+    ];
+  }
+  async getCompetitorStats(): Promise<CompetitorMetric[]> {
+    return [
+      { id: "c1", name: "Vivid Analytics", domain: "vivid.ai", overlapPercent: 65, trafficShare: 28, commonKeywords: 4200, threatLevel: 'high' },
+      { id: "c2", name: "InsightFlow", domain: "insightflow.com", overlapPercent: 42, trafficShare: 15, commonKeywords: 2100, threatLevel: 'medium' },
+      { id: "c3", name: "DataDash", domain: "datadash.io", overlapPercent: 12, trafficShare: 8, commonKeywords: 850, threatLevel: 'low' },
+      { id: "c4", name: "WebPulse", domain: "webpulse.net", overlapPercent: 55, trafficShare: 22, commonKeywords: 3800, threatLevel: 'high' }
+    ];
+  }
+  async getKeywordsSerp(): Promise<KeywordRanking[]> {
+    const keywords = ["web analytics", "realtime dashboard", "user behavior tracking", "heatmap tool", "session recording", "seo intelligence", "competitor analysis"];
+    return keywords.map((k, i) => ({
+      id: `kw-${i}`,
+      keyword: k,
+      position: Math.floor(Math.random() * 10) + 1,
+      change: Math.floor(Math.random() * 5) * (Math.random() > 0.5 ? 1 : -1),
+      volume: Math.floor(Math.random() * 50000) + 1000,
+      difficulty: Math.floor(Math.random() * 100),
+      url: `/features/${k.replace(/\s+/g, '-')}`
+    }));
+  }
   async getRealTimeStats(): Promise<RealTimeStats> {
     const paths = ["/", "/pricing", "/features", "/blog/how-to-scale", "/docs/api", "/signup"];
     const locations = ["New York, US", "London, UK", "Berlin, DE", "Tokyo, JP", "Paris, FR", "Sydney, AU"];
@@ -103,14 +154,9 @@ export class AnalyticsEntity extends IndexedEntity<{ id: string }> {
     }));
   }
   async getHeatmapData(pageId: string): Promise<HeatmapPoint[]> {
-    // Generate clusters of points around "interactive" areas
     const points: HeatmapPoint[] = [];
     const buttons = [
-      { x: 500, y: 200 }, // Hero CTA
-      { x: 200, y: 40 },  // Logo
-      { x: 800, y: 40 },  // Login
-      { x: 400, y: 600 }, // Feature 1
-      { x: 600, y: 600 }  // Feature 2
+      { x: 500, y: 200 }, { x: 200, y: 40 }, { x: 800, y: 40 }, { x: 400, y: 600 }, { x: 600, y: 600 }
     ];
     buttons.forEach(btn => {
       for (let i = 0; i < 50; i++) {
@@ -121,7 +167,6 @@ export class AnalyticsEntity extends IndexedEntity<{ id: string }> {
         });
       }
     });
-    // Random scattered clicks
     for (let i = 0; i < 100; i++) {
       points.push({
         x: Math.random() * 1000,

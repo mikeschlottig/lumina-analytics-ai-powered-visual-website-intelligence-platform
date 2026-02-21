@@ -1,30 +1,77 @@
 import React from "react";
-import { 
-  SidebarProvider, 
-  SidebarInset, 
-  SidebarTrigger, 
-  Sidebar, 
-  SidebarContent, 
-  SidebarHeader, 
-  SidebarMenu, 
-  SidebarMenuItem, 
-  SidebarMenuButton, 
-  SidebarFooter 
+import {
+  SidebarProvider,
+  SidebarInset,
+  SidebarTrigger,
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Zap, MousePointer2, PlayCircle, Users, Settings, Bell, Search, UserCircle } from "lucide-react";
+import { 
+  LayoutDashboard, 
+  Zap, 
+  MousePointer2, 
+  PlayCircle, 
+  Users, 
+  Settings, 
+  Bell, 
+  Search, 
+  UserCircle,
+  Globe,
+  Target,
+  BarChart3,
+  TrendingUp,
+  ShieldAlert
+} from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
-const navigation = [
+const coreNavigation = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/" },
   { name: "Real-time", icon: Zap, href: "/real-time" },
   { name: "Heatmaps", icon: MousePointer2, href: "/heatmaps" },
   { name: "Recordings", icon: PlayCircle, href: "/recordings" },
+];
+const intelligenceNavigation = [
+  { name: "My Domains", icon: Globe, href: "/my-domains" },
+  { name: "SEO Core", icon: TrendingUp, href: "/seo-core-stats" },
+  { name: "Keyword SERP", icon: Search, href: "/keywords-serp-analytics" },
+  { name: "Competitors", icon: Target, href: "/competitors" },
+  { name: "Market Depth", icon: BarChart3, href: "/competitor-domains" },
+];
+const accountNavigation = [
   { name: "Audience", icon: Users, href: "/audience" },
   { name: "Settings", icon: Settings, href: "/settings" },
 ];
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const renderNavItems = (items: typeof coreNavigation) => (
+    items.map((item) => (
+      <SidebarMenuItem key={item.name} className="mb-1">
+        <SidebarMenuButton
+          asChild
+          isActive={location.pathname === item.href}
+          className={cn(
+            "h-10 px-3 transition-all duration-200 rounded-lg",
+            location.pathname === item.href
+              ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 shadow-sm"
+              : "hover:bg-accent text-muted-foreground hover:text-foreground"
+          )}
+        >
+          <Link to={item.href}>
+            <item.icon className={cn("h-5 w-5", location.pathname === item.href ? "text-indigo-600 dark:text-indigo-400" : "")} />
+            <span className="font-medium">{item.name}</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    ))
+  );
   return (
     <SidebarProvider defaultOpen={true}>
       <Sidebar variant="inset" className="border-r-0">
@@ -33,31 +80,22 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
               <Zap className="h-5 w-5 fill-current" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-foreground">Lumina</span>
+            <span className="font-bold text-xl tracking-tight text-foreground font-display">Lumina</span>
           </Link>
         </SidebarHeader>
         <SidebarContent className="px-3">
-          <SidebarMenu>
-            {navigation.map((item) => (
-              <SidebarMenuItem key={item.name} className="mb-1">
-                <SidebarMenuButton 
-                  asChild 
-                  isActive={location.pathname === item.href}
-                  className={cn(
-                    "h-10 px-3 transition-all duration-200 rounded-lg",
-                    location.pathname === item.href 
-                      ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 shadow-sm" 
-                      : "hover:bg-accent text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  <Link to={item.href}>
-                    <item.icon className={cn("h-5 w-5", location.pathname === item.href ? "text-indigo-600 dark:text-indigo-400" : "")} />
-                    <span className="font-medium">{item.name}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          <SidebarGroup>
+            <SidebarGroupLabel>Analytics</SidebarGroupLabel>
+            <SidebarMenu>{renderNavItems(coreNavigation)}</SidebarMenu>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Intelligence</SidebarGroupLabel>
+            <SidebarMenu>{renderNavItems(intelligenceNavigation)}</SidebarMenu>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarMenu>{renderNavItems(accountNavigation)}</SidebarMenu>
+          </SidebarGroup>
         </SidebarContent>
         <SidebarFooter className="p-4">
           <div className="rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 p-4 text-white shadow-lg">
@@ -75,9 +113,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <SidebarTrigger className="lg:hidden" />
             <div className="hidden md:flex items-center gap-2 bg-secondary rounded-full px-3 py-1.5 border">
               <Search className="h-4 w-4 text-muted-foreground" />
-              <input 
-                type="text" 
-                placeholder="Search analytics..." 
+              <input
+                type="text"
+                placeholder="Search analytics..."
                 className="bg-transparent border-none outline-none text-sm w-48 placeholder:text-muted-foreground"
               />
             </div>

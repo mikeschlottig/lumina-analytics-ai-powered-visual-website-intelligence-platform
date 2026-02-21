@@ -57,6 +57,43 @@ export interface RealTimeStats {
   topPages: { path: string; visitors: number }[];
   recentEvents: RealTimeEvent[];
 }
+// SEO & Competitor Specific Types
+export interface DomainMetric {
+  id: string;
+  domain: string;
+  authorityScore: number;
+  organicTraffic: number;
+  backlinks: number;
+  keywords: number;
+  trend: number[]; // 7-day mini sparkline data
+}
+export interface CompetitorMetric {
+  id: string;
+  name: string;
+  domain: string;
+  overlapPercent: number;
+  trafficShare: number;
+  commonKeywords: number;
+  threatLevel: 'low' | 'medium' | 'high';
+}
+export interface KeywordRanking {
+  id: string;
+  keyword: string;
+  position: number;
+  change: number;
+  volume: number;
+  difficulty: number;
+  url: string;
+}
+export interface SeoCoreStats {
+  domainAuthority: number;
+  totalBacklinks: number;
+  referringDomains: number;
+  healthyLinks: number;
+  brokenLinks: number;
+  searchVisibility: number;
+  visibilityHistory: { date: string; score: number }[];
+}
 export interface DashboardStats {
   metrics: MetricItem[];
   history: ChartPoint[];
@@ -67,4 +104,6 @@ export interface DashboardStats {
   newVsReturning: { name: string; value: number }[];
   realTime?: RealTimeStats;
   recordings?: SessionRecording[];
+  seo?: SeoCoreStats;
+  competitors?: CompetitorMetric[];
 }
